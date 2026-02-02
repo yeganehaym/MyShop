@@ -1,0 +1,49 @@
+﻿@model List<Product>
+
+<table class="table table-bordered">
+<thead>
+<tr>
+            <th>Image</th>
+            <th>Image2</th>
+<th>Name</th>
+<th>Price</th>
+<th>Creation</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+
+@{
+    foreach(var product in Model)
+    {
+        <tr>
+        <td>
+            @{
+                if(String.IsNullOrEmpty(product.Image)==false)
+                {
+                    <img src="/images/@product.Image" style="width:100px" />
+                }
+            }
+        </td>
+        <td>
+           @{
+                    if(product.ImageBytes!=null)
+                    {
+                            <img src="@Url.Action("showfile", "Product", new { id = product.Id })"  style="width:100px" />
+                    }
+           }
+        </td>
+        <td>@product.Name</td>
+        <td>@product.Price</td>
+        <td>@product.CreationDate.ToString("yyyy/MM/dd")</td>
+        <td>
+        
+        <a asp-controller="Product" asp-action="Edit" asp-route-id="@product.Id" class="btn btn-warning">Edit</a>
+        <a asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger">Delete</a>
+        </td>
+        </tr>
+    }
+}
+
+</tbody>
+</table>

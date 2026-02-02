@@ -1,0 +1,28 @@
+@model List<Product>
+
+@{
+    Layout = "_UserLayout";
+
+}
+
+<div style="display: flex;flex-direction: row;gap: 10px;">
+
+@{
+    foreach(var item in Model)
+    {
+        <div class="card">
+        <img class="card-img" style="width: 150px;" src='@Url.Action("ShowFile", "Product",new {id=item.Id})'/>
+        <div class="card-body">
+            <h1>
+                @item.Name
+            </h1>
+            <p>
+                @item.Description
+            </p>
+            <span>Price : @item.Price</span>
+            <a asp-controller="product" asp-action="AddToCart" asp-route-id="@item.Id" class="btn btn-primary">Add To Cart</a>
+        </div>
+</div>
+    }
+}
+</div>

@@ -1,0 +1,12 @@
+{
+    "country":"iran",
+    "calendarType":"jalali",
+    "year":"1404",
+    "version":"1",
+    "holidays":[
+        {
+            "date":"2025/01/01",
+            "description":"میلاد با سعادت مسیح"
+        }
+    ]
+}

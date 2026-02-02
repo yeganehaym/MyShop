@@ -1,0 +1,21 @@
+@model List<CartItem>
+
+<h3>Cart View Component</h3>
+
+<div class="d-flex flex-column">
+
+    @{
+        foreach(var item in Model)
+        {
+            <div class="d-flex flex-row gap-1 mb-2">
+            <img src='@Url.Action("showFile","product",new {id=item.ProductId})' style="width: 50px;" />
+            <span>@item.Product.Name</span>|
+            <span> Price : @item.Price</span> |
+            <span>@item.Product.productCategory.Name</span> |
+            <span>(@item.Quantity)</span>
+        </div>
+        }
+    }
+    
+    <a href='@Url.Action("Clear","Product")' class="btn btn-danger">حذف سبد خرید</a>
+</div>

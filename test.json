@@ -1,0 +1,32 @@
+[
+    {
+        "title":"shawshank redemption",
+        "year":1994,
+        "director":"frank darabont",
+        "actors":[
+            "tim robbins",
+            "morgan freeman",
+            "bob gunton"
+        ],
+        "genre":["drama"]
+    },
+    {
+        "title":"the godfather",
+        "year":1972,
+        "director":{
+            "name":"francis ford coppola",
+            "age":83
+        },
+        "actors":[
+            "marlon brando",
+            "al pacino",
+            "james caan"
+        ],
+        "genre":["drama","comedy"]
+    },
+    {
+        "title":"the dark knight",
+        "year":2008,
+        "director":"christopher nolan"
+    }
+]
